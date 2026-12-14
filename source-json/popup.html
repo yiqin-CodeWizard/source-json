@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Source JSON</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icon48.png" width="28" height="28" alt="">
+    <h1>Source JSON</h1>
+    <button id="current" type="button">Use current tab</button>
+  </header>
+  <form id="lookup">
+    <label for="url">Source URL</label>
+    <div class="row">
+      <input id="url" type="url" required placeholder="Paste a link" autocomplete="off" spellcheck="false">
+      <button type="submit" id="extract">Extract</button>
+    </div>
+  </form>
+  <p id="status" role="status"></p>
+  <form id="record">
+    <fieldset disabled>
+      <div class="row">
+        <label for="title">Title</label>
+        <select id="alternatives" aria-label="Choose another headline" hidden></select>
+      </div>
+      <textarea id="title" rows="2" dir="auto" placeholder="Article headline"></textarea>
+      <div class="row">
+        <label>Publisher (English)<input id="publisher" lang="en" required placeholder="Enter English name"></label>
+        <label class="small">Source ID<input id="sourceId" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="null"></label>
+      </div>
+      <p id="publisherHint" hidden>Copy JSON to save this English name for this site.</p>
+      <div class="row">
+        <label>Month<select id="month"><option value="">Unknown</option></select></label>
+        <label class="small">Year<input id="year" type="text" inputmode="numeric" pattern="[1-9][0-9]{3}" placeholder="YYYY"></label>
+      </div>
+      <div id="dates" class="row" hidden>
+        <button type="button" id="published"></button>
+        <button type="button" id="updated"></button>
+      </div>
+      <details>
+        <summary>JSON preview</summary>
+        <textarea id="preview" readonly aria-label="JSON preview" spellcheck="false"></textarea>
+      </details>
+      <button id="copy" type="submit">Copy JSON</button>
+    </fieldset>
+  </form>
+</body>
+</html>
